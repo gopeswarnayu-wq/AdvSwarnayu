@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swarnayu Gope – Advocate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:       #0e0b07;
+      --parchment: #f5f0e8;
+      --cream:     #faf7f2;
+      --gold:      #b8922a;
+      --gold-lt:   #d4aa4a;
+      --gold-dk:   #8a6a18;
+      --rust:      #7a3b1e;
+      --muted:     #6b6055;
+      --divider:   #d9cfbe;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── DECORATIVE TEXTURE ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(184,146,42,.06) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(184,146,42,.04) 40px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: var(--ink);
+      overflow: hidden;
+      padding: 0 0 48px;
+    }
+
+    .hero-stripe {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold-dk), var(--gold), var(--gold-lt), var(--gold));
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(80px, 30vw, 200px);
+      font-weight: 700;
+      color: rgba(255,255,255,.03);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -2px;
+      user-select: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 52px 24px 0;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold-lt);
+      font-family: 'Outfit', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 10vw, 72px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.05;
+      letter-spacing: -.5px;
+    }
+
+    .hero-name em {
+      display: block;
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin: 28px auto;
+    }
+    .hero-divider span { width: 40px; height: 1px; background: var(--gold); opacity: .5; }
+    .hero-divider i { color: var(--gold); font-size: 14px; font-style: normal; }
+
+    .hero-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-dk), var(--gold));
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: .08em;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 2px;
+      margin-top: 4px;
+      transition: opacity .2s, transform .2s;
+    }
+    .hero-cta:hover { opacity: .88; transform: translateY(-1px); }
+
+    .hero-fee-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(184,146,42,.12);
+      border: 1px solid rgba(184,146,42,.3);
+      color: var(--gold-lt);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 50px;
+      margin-top: 16px;
+    }
+
+    .scroll-hint {
+      margin-top: 40px;
+      color: rgba(255,255,255,.2);
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      animation: bob 2s ease-in-out infinite;
+    }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; padding: 56px 24px; }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 7vw, 42px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .section-title em { font-style: italic; color: var(--gold-dk); }
+
+    .rule {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 16px 0 24px;
+    }
+
+    /* ── PRACTICE AREAS ── */
+    .practice-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .practice-card {
+      background: #fff;
+      border: 1px solid var(--divider);
+      border-left: 4px solid var(--gold);
+      padding: 24px 20px;
+      border-radius: 2px;
+      transition: transform .2s, box-shadow .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .practice-card::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 60px; height: 60px;
+      background: radial-gradient(circle at top right, rgba(184,146,42,.08), transparent 70%);
+    }
+    .practice-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.09); }
+
+    .practice-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .practice-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .practice-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    /* ── COURTS ── */
+    .courts-section { background: var(--ink); color: #fff; }
+    .courts-section .section-label { color: var(--gold-lt); }
+    .courts-section .section-title { color: #fff; }
+    .courts-section .rule { background: linear-gradient(90deg, var(--gold-lt), transparent); }
+
+    .court-list {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .court-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 3px;
+      transition: background .2s;
+    }
+    .court-item:hover { background: rgba(255,255,255,.07); }
+
+    .court-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 32px;
+      line-height: 1;
+    }
+
+    .court-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,.85);
+      line-height: 1.3;
+    }
+
+    .court-tag {
+      margin-left: auto;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      background: rgba(184,146,42,.15);
+      padding: 3px 8px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    /* ── STATS ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--divider);
+      border-radius: 3px;
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--gold-dk);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* ── CONSULTATION ── */
+    .consult-card {
+      background: linear-gradient(135deg, var(--ink) 0%, #1c1710 100%);
+      border-radius: 4px;
+      padding: 36px 24px;
+      margin-top: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .consult-card::before {
+      content: '₹';
+      position: absolute;
+      right: -10px;
+      top: -20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 140px;
+      font-weight: 700;
+      color: rgba(184,146,42,.07);
+      line-height: 1;
+    }
+
+    .consult-fee {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 60px;
+      font-weight: 700;
+      color: var(--gold-lt);
+      line-height: 1;
+    }
+
+    .consult-fee sup {
+      font-size: 22px;
+      vertical-align: super;
+      color: var(--gold);
+    }
+
+    .consult-label {
+      color: rgba(255,255,255,.45);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .consult-note {
+      color: rgba(255,255,255,.6);
+      font-size: 13px;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+
+    /* ── CONTACT ── */
+    .contact-section { background: var(--parchment); }
+
+    .contact-stack { margin-top: 28px; display: flex; flex-direction: column; gap: 0; }
+
+    .contact-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .contact-row:last-child { border-bottom: none; }
+
+    .contact-icon-wrap {
+      width: 42px;
+      height: 42px;
+      background: var(--ink);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    .contact-info-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold-dk);
+      margin-bottom: 2px;
+    }
+
+    .contact-info-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .cta-phone {
+      display: block;
+      text-align: center;
+      margin-top: 32px;
+      padding: 16px;
+      background: var(--ink);
+      color: var(--gold-lt);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-decoration: none;
+      border-radius: 3px;
+      border: 1px solid var(--gold-dk);
+      transition: background .2s;
+    }
+    .cta-phone:hover { background: #1a1608; }
+    .cta-phone small {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    /* ── MAP PLACEHOLDER ── */
+    .map-wrap {
+      margin-top: 28px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 220px;
+      border: none;
+      display: block;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.3);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 12px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+    footer strong { color: rgba(255,255,255,.55); }
+    footer .gold { color: var(--gold); }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14,11,7,.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(184,146,42,.2);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-lt);
+      text-decoration: none;
+      letter-spacing: .02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,.5);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      padding: 6px 10px;
+      border-radius: 2px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold-lt); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    @media (min-width: 480px) {
+      .practice-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 768px) {
+      section { padding: 72px 40px; max-width: 700px; margin: 0 auto; }
+      .hero-inner { max-width: 600px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a class="nav-logo" href="#top">S. Gope</a>
+    <div class="nav-links">
+      <a href="#practice">Practice</a>
+      <a href="#courts">Courts</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="hero-stripe"></div>
+    <div class="hero-bg-text">LAW</div>
+    <div class="hero-inner">
+      <div class="hero-badge">⚖ Enrolled Advocate · Bar Council of West Bengal</div>
+      <h1 class="hero-name">
+        Swarnayu<br>
+        <em>Gope</em>
+      </h1>
+      <p class="hero-title">Advocate &nbsp;·&nbsp; Criminal · Civil · Family Law</p>
+
+      <div class="hero-divider">
+        <span></span>
+        <i>✦</i>
+        <span></span>
+      </div>
+
+      <a href="tel:9564976791" class="hero-cta">📞 Book Consultation</a>
+
+      <div style="display:flex;justify-content:center;margin-top:12px;">
+        <div class="hero-fee-pill">
+          Consultation Fee &nbsp;<strong style="color:#fff">₹ 800</strong>
+        </div>
+      </div>
+
+      <p class="scroll-hint" style="margin-top:44px">↓ &nbsp; scroll</p>
+    </div>
+  </div>
+
+  <!-- PRACTICE AREAS -->
+  <section id="practice">
+    <div class="fade-up">
+      <p class="section-label">Areas of Practice</p>
+      <h2 class="section-title">Legal <em>Expertise</em></h2>
+      <div class="rule"></div>
+      <p style="color:var(--muted);font-size:14px;line-height:1.7">
+        Providing dedicated legal representation and counsel across three core domains, with a commitment to justice and client-first approach.
+      </p>
+    </div>
+
+    <div class="practice-grid fade-up">
+      <div class="practice-card">
+        <span class="practice-icon">⚖️</span>
+        <div class="practice-name">Criminal Law</div>
+        <div class="practice-desc">Defence & prosecution across trial courts and high courts. Bail applications, sessions trials, appeals.</div>
+      </div>
+      <div class="practice-card">
+        <span class="practice-icon">🏛️</span>
+        <div class="practice-name">Civil Law</div>
+        <div class="practice-desc">Property disputes, contracts, injunctions, recovery suits and declaratory matters.</div>
+      </div>
+      <div class="practice-card" style="grid-column: 1 / -1;">
+        <span class="practice-icon">👨‍👩‍👧</span>
+        <div class="practice-name">Family Law</div>
+        <div class="practice-desc">Divorce, maintenance, custody, adoption, domestic violence matters and matrimonial disputes handled with sensitivity and discretion.</div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row fade-up">
+      <div class="stat-box">
+        <div class="stat-num">1+</div>
+        <div class="stat-label">Years in Practice</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Courts Practised In</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Practice Areas</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">₹800</div>
+        <div class="stat-label">Consultation Fee</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURTS -->
+  <section id="courts" class="courts-section">
+    <div class="fade-up" style="max-width:700px;margin:0 auto;padding:0 24px">
+      <p class="section-label">Prior Experience</p>
+      <h2 class="section-title" style="color:#fff">Courts <em style="color:var(--gold-lt)">Practised</em></h2>
+      <div class="rule"></div>
+      <p style="color:rgba(255,255,255,.45);font-size:14px;line-height:1.7">
+        Prior experience spanning from the apex court of India to the local sub-divisional courts, offering broad jurisdictional knowledge.
+      </p>
+
+      <div class="court-list">
+        <div class="court-item">
+          <div class="court-num">01</div>
+          <div class="court-name">Supreme Court of India</div>
+          <div class="court-tag">Apex Court</div>
+        </div>
+        <div class="court-item">
+          <div class="court-num">02</div>
+          <div class="court-name">Delhi High Court</div>
+          <div class="court-tag">HC</div>
+        </div>
+        <div class="court-item">
+          <div class="court-num">03</div>
+          <div class="court-name">Calcutta High Court</div>
+          <div class="court-tag">HC</div>
+        </div>
+        <div class="court-item">
+          <div class="court-num">04</div>
+          <div class="court-name">Sikkim High Court</div>
+          <div class="court-tag">HC</div>
+        </div>
+        <div class="court-item">
+          <div class="court-num">05</div>
+          <div class="court-name">Circuit Bench of Calcutta HC at Jalpaiguri</div>
+          <div class="court-tag">Circuit Bench</div>
+        </div>
+        <div class="court-item">
+          <div class="court-num">06</div>
+          <div class="court-name">Darjeeling District Court</div>
+          <div class="court-tag">District</div>
+        </div>
+        <div class="court-item">
+          <div class="court-num">07</div>
+          <div class="court-name">Jalpaiguri District Court</div>
+          <div class="court-tag">District</div>
+        </div>
+        <div class="court-item">
+          <div class="court-num">08</div>
+          <div class="court-name">Siliguri Sub-Divisional Court</div>
+          <div class="court-tag">Sub-Division</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULTATION FEE -->
+  <section style="background:var(--cream);">
+    <div class="fade-up">
+      <p class="section-label">Schedule a Meeting</p>
+      <h2 class="section-title">Consultation <em>Fee</em></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="consult-card fade-up">
+      <div class="consult-label">Per Consultation</div>
+      <div class="consult-fee"><sup>₹</sup>800</div>
+      <p class="consult-note">
+        Initial consultation fee is ₹800. Further retainer and hearing fees will be discussed based on case type and complexity. Please call to schedule an appointment.
+      </p>
+      <a href="tel:9564976791" class="hero-cta" style="margin-top:28px;display:inline-block">Call Now – 95649 76791</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="fade-up">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Chamber <em>Details</em></h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="contact-stack fade-up">
+      <div class="contact-row">
+        <div class="contact-icon-wrap">📞</div>
+        <div>
+          <div class="contact-info-label">Phone</div>
+          <div class="contact-info-value">
+            <a href="tel:9564976791" style="color:var(--ink);text-decoration:none;font-weight:600">+91 95649 76791</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-icon-wrap">🏢</div>
+        <div>
+          <div class="contact-info-label">Chamber Address</div>
+          <div class="contact-info-value">
+            Beside Central Bank of India,<br>
+            Lower Bagdogra, Bihar More,<br>
+            Dist: Darjeeling,<br>
+            West Bengal – 734014
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-icon-wrap">🕐</div>
+        <div>
+          <div class="contact-info-label">Availability</div>
+          <div class="contact-info-value">Mon – Sat, by appointment<br>
+          <span style="color:var(--muted);font-size:13px">Call to confirm timing</span></div>
+        </div>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-icon-wrap">📍</div>
+        <div>
+          <div class="contact-info-label">PIN Code</div>
+          <div class="contact-info-value">734 014, West Bengal, India</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="tel:9564976791" class="cta-phone fade-up">
+      <small>Tap to Call</small>
+      📞 &nbsp;95649 76791
+    </a>
+
+    <!-- Map embed for Lower Bagdogra, Siliguri area -->
+    <div class="map-wrap fade-up">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3569.9!2d88.43!3d26.71!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e441c7c4b8d3f5%3A0x0!2sLower%20Bagdogra%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Chamber Location"
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;margin-bottom:8px;">
+      Swarnayu Gope
+    </div>
+    <div style="letter-spacing:.15em;font-size:10px;text-transform:uppercase;margin-bottom:12px;">Advocate</div>
+    <div>Criminal &nbsp;·&nbsp; Civil &nbsp;·&nbsp; Family Law</div>
+    <div style="margin-top:4px;">Lower Bagdogra, Dist. Darjeeling, West Bengal – 734014</div>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font-size:11px;">
+      © 2025 Swarnayu Gope, Advocate. All rights reserved.<br>
+      <span style="font-size:10px;opacity:.5;">This website is for informational purposes only and does not constitute legal advice.</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.link/nzlm2p" target="_blank" rel="noopener noreferrer" class="wa-fab" aria-label="Chat on WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="white" width="28" height="28">
+      <path d="M16 2C8.268 2 2 8.268 2 16c0 2.492.648 4.833 1.783 6.865L2 30l7.322-1.756A13.94 13.94 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.5a11.44 11.44 0 0 1-5.833-1.598l-.418-.248-4.332 1.04 1.072-4.217-.272-.433A11.46 11.46 0 0 1 4.5 16C4.5 9.649 9.649 4.5 16 4.5S27.5 9.649 27.5 16 22.351 27.5 16 27.5zm6.29-8.617c-.344-.172-2.036-1.004-2.352-1.118-.316-.115-.547-.172-.777.172-.23.344-.892 1.118-1.093 1.349-.2.23-.402.258-.746.086-.344-.172-1.452-.536-2.767-1.707-1.022-.912-1.712-2.037-1.912-2.381-.2-.344-.021-.53.15-.701.155-.154.344-.402.516-.603.172-.2.23-.344.344-.574.115-.23.058-.43-.029-.603-.086-.172-.777-1.875-1.065-2.566-.28-.673-.565-.582-.777-.593l-.662-.011c-.23 0-.603.086-.918.43-.316.344-1.207 1.179-1.207 2.876s1.236 3.337 1.408 3.567c.172.23 2.432 3.713 5.892 5.208.824.356 1.466.568 1.967.727.826.263 1.578.226 2.172.137.662-.099 2.036-.832 2.323-1.635.287-.803.287-1.493.2-1.635-.086-.143-.316-.23-.66-.402z"/>
+    </svg>
+    <span class="wa-label">WhatsApp</span>
+  </a>
+
+  <style>
+    .wa-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 18px 12px 14px;
+      border-radius: 50px;
+      box-shadow: 0 4px 20px rgba(37,211,102,.45), 0 2px 8px rgba(0,0,0,.2);
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;
+      animation: wa-pop .6s cubic-bezier(.34,1.56,.64,1) 1s both;
+    }
+    .wa-fab:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 8px 28px rgba(37,211,102,.55), 0 4px 12px rgba(0,0,0,.2);
+    }
+    .wa-fab:active { transform: scale(.96); }
+    .wa-label { letter-spacing: .02em; }
+
+    @keyframes wa-pop {
+      0%   { opacity: 0; transform: translateY(20px) scale(.7); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Pulse ring */
+    .wa-fab::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50px;
+      background: #25D366;
+      z-index: -1;
+      animation: wa-pulse 2.4s ease-out 2s infinite;
+    }
+    @keyframes wa-pulse {
+      0%   { transform: scale(1);   opacity: .6; }
+      70%  { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+  </style>
+
+  <script>
+    // Intersection observer for fade-up animations
+    const els = document.querySelectorAll('.fade-up');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    els.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
